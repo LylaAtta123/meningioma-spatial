@@ -235,3 +235,17 @@ getOverdispersedGenes <- function(counts, gam.k=5, alpha=0.05, plot=FALSE, use.u
   }
 }
 
+bh.adjust <- function(x, log = FALSE) {
+  nai <- which(!is.na(x))
+  ox <- x
+  x <- x[nai]
+  id <- order(x, decreasing = FALSE)
+  if(log) {
+    q <- x[id] + log(length(x)/seq_along(x))
+  } else {
+    q <- x[id]*length(x)/seq_along(x)
+  }
+  a <- rev(cummin(rev(q)))[order(id)]
+  ox[nai] <- a
+  ox
+}
