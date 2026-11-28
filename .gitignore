@@ -1,5 +1,6 @@
 # Data
 data/*
+R/**.rds
 
 # Jupyter files
 **/.ipynb_checkpoints/*
