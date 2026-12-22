@@ -1,0 +1,7 @@
+# large inputs obtained separately (see README)
+data/GSE313694_RAW/
+*.h5
+*.rds
+# generated results
+output/
+.DS_Store
